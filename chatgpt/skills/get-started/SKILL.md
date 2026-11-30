@@ -20,7 +20,7 @@ JuzPost is a social media scheduler for YouTube, Instagram, Facebook, TikTok, X,
 - `get_context` reports the signed-in user, the current workspace, its plan, quotas and a plain-language list of anything blocked right now.
 - `list_workspaces` lists every workspace the user belongs to and what each one allows: `none`, `read` or `full`.
 - `switch_workspace` moves the connection to another workspace by id or slug. Confirm the workspace with the user first.
-- `list_accounts` lists the connected social accounts and whether any needs reconnecting. Accounts are connected in the JuzPost dashboard, not from ChatGPT.
+- `list_accounts` lists the connected social accounts and whether any needs reconnecting, and `check_account` re-reads one from its platform. Accounts are connected in the JuzPost dashboard at https://www.juzpost.com/dashboard/accounts. For someone else, such as a client, to connect their own accounts without a JuzPost login, `create_connect_link` makes a link (YouTube, TikTok, X, Pinterest, Instagram, Threads, LinkedIn, Bluesky).
 
 ## When something is refused
 
