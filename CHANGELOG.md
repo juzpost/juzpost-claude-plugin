@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (2026-12-01)
+
+- `update_post` with `publish_at: null` unschedules a scheduled post: it becomes a draft with no time. The skills no longer send the user to the dashboard to cancel.
+- `schedule_post` with one item holding only a failed post's `post_id` retries its failed and pending accounts; the result row lists `retried` and `skipped`.
+- Analytics: `get_analytics` (totals, per-platform split, top posts for a date range), `list_post_analytics` (per-post numbers) and `get_best_time` (best hours for one account). They read stored numbers only.
+- Accounts: `check_account` re-reads one account from its platform and returns a reconnect link when it needs one. `create_connect_link`, `list_connect_links` and `revoke_connect_link` manage links that let someone without a JuzPost login connect their own accounts to the workspace; `setup` and `get-started` mention them.
+- `list_options` lists YouTube playlists.
+- Each scheduler skill ends with a table naming every tool and when to use it. ChatGPT plugin 1.2.0: review test cases for `get_analytics` and `check_account`.
+
 ## 0.5.0 (2026-11-28)
 
 - `schedule_post` takes `{ posts: [...] }`: several posts in one call, each item with its own `idempotency_key`, so a resend never makes duplicates. Any problem with a new post refuses the whole call before anything is written. The reply is a table (#, Accounts, Publishes, Preview) with a preview link per post, which the skills show as is. A saved draft is scheduled with one item holding its `post_id` and the time.
