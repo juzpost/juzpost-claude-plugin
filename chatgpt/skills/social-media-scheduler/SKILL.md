@@ -30,7 +30,7 @@ The user's explicit instructions take priority over this skill. Never schedule, 
 
 ## Analytics
 
-- `get_analytics` for how the accounts are doing over a date range (`from`, `to`): totals against the previous range, the split per platform, top posts and when the numbers were last read. With `platform` (and optionally `account_id`) it adds that platform's tiles and daily series. The numbers are the stored ones and update on their own schedule.
+- `get_analytics` for how the accounts are doing over a date range (`from`, `to`): totals against the previous range, the split per platform, top posts and when the numbers were last read. With `platform` (and optionally `account_id`) it adds that platform's totals per metric, followers, content types and top posts. The numbers are the stored ones and update on their own schedule.
 - `list_post_analytics` to compare posts or find one post's numbers, sortable and paged.
 - `get_best_time` for when to post: the best hours for one account by weekday and hour, in the workspace timezone.
 
