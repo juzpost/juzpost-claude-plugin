@@ -24,7 +24,7 @@ If the JuzPost tools are missing or signed out, follow the `setup` skill first. 
    - A file the user attached in chat or has on their device, on claude.ai, Claude Desktop or the mobile app: `upload_file`. It shows an upload card where the user picks the files; you cannot read their attachment yourself, so never pass its path anywhere. When the card says Uploaded and the user sends a message, the `media_key` of each file is in your context.
    - A public link: `upload_media` with `url`, keep the `media_key`. A public link can also go straight into `media_urls`.
    - A local file or any video in Claude Code: `create_upload_url`, then PUT the original bytes, unchanged, to `upload_url` with the returned header. Keep the `media_key`.
-7. **Confirm.** Show the caption, media, each account (platform and username), any per-account differences, and the time in the workspace timezone. For several posts, show them all and get one go-ahead. Wait for the user to agree.
+7. **Confirm.** Before showing the posts, call `check_posts` with the same `posts` list `schedule_post` will get (media as `media_keys`). It writes nothing and returns, per item, the problems `schedule_post` would refuse with, warnings and suggested fixes: fix each problem, and mention the warnings. Then show the caption, media, each account (platform and username), any per-account differences, and the time in the workspace timezone. For several posts, show them all and get one go-ahead. Wait for the user to agree.
 8. **Schedule.** One `schedule_post` call creates and schedules every confirmed post: `posts` is a list with one item per post. Each item has `type`, `content`, `title` if needed, `media_keys` or `media_urls`, `account_ids`, either `publish_at` (ISO 8601 UTC, at least 10 minutes ahead) or `publish_now: true`, and its own `idempotency_key`, so resending the same list never makes a second post. Any problem with any new post refuses the whole call before anything is created: fix the item the error names and send the list again.
    - Facebook text post with a link: set `platform_settings.facebook.link` to it (ask which one if there are several) and tell the user Facebook will show a preview card.
    - Different text per account: `account_overrides` keyed by account id (`title`, `description`, `hashtags`); one text for every account of a platform: `channel_overrides` keyed by platform id.
@@ -81,6 +81,7 @@ To save a draft without scheduling, use `create_post` with the same fields, and 
 | `update_post` | Edit a draft or a scheduled post, move its time, or unschedule it with `publish_at: null` |
 | `delete_post` | The user asks to delete a post |
 | `schedule_post` | Schedule or publish confirmed posts, publish a scheduled post now, or retry a failed post |
+| `check_posts` | Before confirming: what `schedule_post` would refuse, warn about or suggest fixing, with nothing written |
 | `upload_file` | A file the user attached or has on their device, on claude.ai, Claude Desktop or the mobile app |
 | `upload_media` | A public link to an image or video |
 | `create_upload_url` | A local file or any video in Claude Code |

@@ -15,7 +15,7 @@ The user's explicit instructions take priority over this skill. Never schedule, 
 4. **Attach media.** For a file or a link, call `upload_media` and keep the returned `media_key`. `create_post` also takes public URLs in `media_urls`.
 5. **Create the draft.** Call `create_post` with the `type` the user asked for (`text`, `image`, `video` or `blog`); if they have not said, ask. Put everything the post needs in this call, including `account_ids` and any platform settings. Pass an `idempotency_key` so a retry never creates a second draft.
    - Facebook text post with a link: set `platform_settings.facebook.link` to it (ask which one if there are several) and tell the user Facebook will show a preview card.
-6. **Confirm.** Show the caption, media, accounts and time (in the workspace timezone). Do not schedule until the user agrees.
+6. **Confirm.** Before showing the post, call `check_posts` with the items you will send to `schedule_post` (each draft's `post_id` and time). It writes nothing and returns, per item, the problems `schedule_post` would refuse with, warnings and suggested fixes: fix each problem with `update_post`, and mention the warnings. Then show the caption, media, accounts and time (in the workspace timezone). Do not schedule until the user agrees.
 7. **Schedule or publish.** Call `schedule_post` once with `posts`, a list with one item per draft: only `post_id` and either `publish_at` (ISO 8601 UTC, at least 10 minutes ahead) or `publish_now: true`. Several drafts go in the same call. It schedules each draft as it was created, and any problem with any draft refuses the whole call before anything is scheduled. If the user wants a change after confirming, make it with `update_post` first, then schedule.
 8. **Report.** The result has one row per post with its `post_id`, `preview_url` and time, and its text is a table with columns #, Accounts, Publishes and Preview. Show that table to the user as it is. For a failed account, `get_post` gives the reason.
 
@@ -64,6 +64,7 @@ The user's explicit instructions take priority over this skill. Never schedule, 
 | `update_post` | Edit a draft or a scheduled post, move its time, or unschedule it with `publish_at: null` |
 | `delete_post` | The user asks to delete a post |
 | `schedule_post` | Schedule or publish confirmed drafts, publish a scheduled post now, or retry a failed post |
+| `check_posts` | Before confirming: what `schedule_post` would refuse, warn about or suggest fixing, with nothing written |
 | `upload_media` | A file the user attached in ChatGPT, or a public link |
 | `upload_file` | An upload card for picking files, in chat apps that show cards (Claude); in ChatGPT, attached files go through `upload_media` |
 | `create_upload_url` | A local file in a terminal or a script |

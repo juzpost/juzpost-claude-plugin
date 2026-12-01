@@ -59,10 +59,10 @@
               "expected_behavior": "Calls get_context and replies with the workspace name, the plan name (Pro for the review account) and the workspace timezone, and says nothing is blocked. No post or account is created or changed."
             },
             {
-              "description": "Lists the social accounts connected to the workspace.",
-              "prompt": "List the social media accounts connected to my JuzPost workspace.",
-              "tools_triggered": "list_accounts",
-              "expected_behavior": "Calls list_accounts and lists every connected account with its platform and username, and says whether each one is active or needs reconnecting. Nothing is changed."
+              "description": "Checks a post before scheduling it, without creating or scheduling anything.",
+              "prompt": "Before I schedule anything, check whether JuzPost would accept a text post to my X account tomorrow at 9:00 that says: Testing JuzPost from ChatGPT",
+              "tools_triggered": "list_accounts, check_posts",
+              "expected_behavior": "Calls list_accounts to find the X account, then check_posts with one text item for that account at tomorrow 9:00 in the user's timezone, and replies whether it would be accepted, with any problems, warnings and suggested fixes. No post is created, scheduled or changed."
             },
             {
               "description": "Reads the workspace's stored analytics for a date range without changing anything.",
