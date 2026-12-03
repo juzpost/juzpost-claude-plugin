@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "juzpost",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Schedule and publish social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress with JuzPost.",
   "author": {
     "name": "InLads LLC",
@@ -59,16 +59,16 @@
               "expected_behavior": "Calls get_context and replies with the workspace name, the plan name (Pro for the review account) and the workspace timezone, and says nothing is blocked. No post or account is created or changed."
             },
             {
-              "description": "Lists the social accounts connected to the workspace.",
-              "prompt": "List the social media accounts connected to my JuzPost workspace.",
-              "tools_triggered": "list_accounts",
-              "expected_behavior": "Calls list_accounts and lists every connected account with its platform and username, and says whether each one is active or needs reconnecting. Nothing is changed."
+              "description": "Checks a post before scheduling it, without creating or scheduling anything.",
+              "prompt": "Before I schedule anything, check whether JuzPost would accept a text post to my X account tomorrow at 9:00 that says: Testing JuzPost from ChatGPT",
+              "tools_triggered": "list_accounts, check_posts",
+              "expected_behavior": "Calls list_accounts to find the X account, then check_posts with one text item for that account at tomorrow 9:00 in the user's timezone, and replies whether it would be accepted, with any problems, warnings and suggested fixes. No post is created, scheduled or changed."
             },
             {
-              "description": "Answers a platform limit question from JuzPost's publishing rules.",
-              "prompt": "Using JuzPost, what is the character limit for a post on X, and how many images can it have?",
-              "tools_triggered": "get_platform_limits",
-              "expected_behavior": "Calls get_platform_limits for X and answers that an X post can have up to 280 characters and up to 4 images. Nothing is changed."
+              "description": "Reads the workspace's stored analytics for a date range without changing anything.",
+              "prompt": "How did my JuzPost accounts do over the last 7 days?",
+              "tools_triggered": "get_analytics",
+              "expected_behavior": "Calls get_analytics for the last 7 days and replies with the totals (views, engagements, followers gained, posts) against the 7 days before, the split per platform and the top posts, or says no numbers have been read yet if the range is empty. Nothing is created, scheduled or changed, and no platform is read live."
             },
             {
               "description": "Creates a text draft that is not scheduled or published.",
@@ -77,10 +77,10 @@
               "expected_behavior": "Calls create_post with type text and the caption \"Testing JuzPost from ChatGPT\", then confirms a draft was created with status draft. Nothing is scheduled or published to any social account."
             },
             {
-              "description": "Lists the workspace's draft posts.",
-              "prompt": "Show me my draft posts in JuzPost.",
-              "tools_triggered": "list_posts",
-              "expected_behavior": "Calls list_posts with status draft and lists the drafts by caption or title with their type. After the previous case, the draft \"Testing JuzPost from ChatGPT\" is in the list. Nothing is changed."
+              "description": "Checks whether one connected account still works.",
+              "prompt": "Check whether my YouTube account in JuzPost still works.",
+              "tools_triggered": "list_accounts, check_account",
+              "expected_behavior": "Calls list_accounts to find the YouTube account, then check_account for it, and replies with its name and whether it was refreshed or needs reconnecting, with the reconnect link if it does. Only the account's name and picture are read again from YouTube; no post is created, scheduled or changed, and no account is added or removed."
             }
           ],
           "negative": [
@@ -102,7 +102,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "schedule_post takes a list of posts: several drafts are scheduled in one call, and the reply is a table of times and preview links. The connector limit is 100 posts per hour, counted per call."
+        "release_notes": "update_post with publish_at null unschedules a post, and schedule_post retries a failed post by its post_id. New tools: get_analytics, list_post_analytics and get_best_time read stored analytics and the best posting times; check_account re-reads an account from its platform; create_connect_link, list_connect_links and revoke_connect_link manage links that let someone else connect their own accounts. list_options lists YouTube playlists."
       }
     }
   }

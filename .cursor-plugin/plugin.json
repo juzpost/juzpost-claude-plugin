@@ -1,7 +1,7 @@
 {
   "name": "juzpost",
   "displayName": "JuzPost",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "JuzPost is a free social media scheduler with low-cost paid plans. Schedule and publish posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress from your AI agent. Bundles the JuzPost skills and the hosted JuzPost MCP server.",
   "author": {
     "name": "JuzPost",
