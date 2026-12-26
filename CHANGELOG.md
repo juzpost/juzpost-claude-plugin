@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.0 (2026-12-26)
+
+Release note: publish this version, and ChatGPT plugin 1.3.0, only after the JuzPost server is live with posting times (`next_free_time`, `set_posting_times`) and with one refusal that lists every problem. The skills rely on both.
+
+- A post takes two calls, `list_accounts` and one `schedule_post`. `get_context` is for plan, quota and access questions, and `check_posts` for "would this be accepted?".
+- One confirmation rule: a request that gives the text, the accounts and the time is the go-ahead; a post the agent wrote or changed, or whose account or time it inferred, is shown first. Deleting, unscheduling and retrying are still confirmed.
+- After a refusal the skills fix everything it lists and send the list once more.
+- Media links go straight into `media_urls`. Times are the user's own local time with its offset, asked for when unknown.
+- `next_free_time` schedules at the accounts' next free posting time, each post in a call at its own; `set_posting_times` changes those times.
+- ChatGPT plugin 1.3.0 schedules in one call and makes a draft only when asked. Its review cases name a time zone and say what `delete_post` really does.
+- Corrected: `get_context` does not return posting times, `list_workspaces` answers `full` or `read_only`, the Facebook link is `link` in the account's `facebook` entry, and connect links do not cover Instagram or LinkedIn.
+
 ## 0.6.0 (2026-12-01)
 
 - `update_post` with `publish_at: null` unschedules a scheduled post: it becomes a draft with no time. The skills no longer send the user to the dashboard to cancel.
