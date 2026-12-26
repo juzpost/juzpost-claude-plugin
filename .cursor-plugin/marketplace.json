@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "JuzPost, the free social media scheduler for AI agents: draft, schedule and publish posts to 11 networks at low cost",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "plugins": [
     {
       "name": "juzpost",
       "source": "./",
-      "version": "0.6.0",
-      "description": "JuzPost is a free social media scheduler with low-cost paid plans. Schedule and publish posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress from your AI agent. Bundles the JuzPost skills and the hosted JuzPost MCP server.",
+      "version": "0.7.0",
+      "description": "JuzPost is a free social media scheduler with low-cost paid plans. Schedule and publish posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr and WordPress from your AI agent. Bundles the JuzPost skills and the hosted JuzPost MCP server.",
       "author": {
         "name": "JuzPost",
         "email": "support@juzpost.com"

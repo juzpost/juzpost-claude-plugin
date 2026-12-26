@@ -5,9 +5,9 @@ description: Connect or reconnect JuzPost, answer "what can JuzPost do", pick th
 
 # JuzPost setup
 
-The user's explicit instructions take priority over this skill. Never schedule, publish or delete without the user's go-ahead in this conversation.
+The user's explicit instructions take priority over this skill.
 
-JuzPost schedules and publishes social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress. This plugin connects Claude to the JuzPost MCP server at `https://www.juzpost.com/mcp`.
+JuzPost schedules and publishes social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr and WordPress. This plugin connects Claude to the JuzPost MCP server at `https://www.juzpost.com/mcp`.
 
 ## When JuzPost tools are missing or signed out
 
@@ -26,15 +26,15 @@ If a JuzPost tool call brings up a Connect prompt, the sign-in has expired: the 
 
 ## "What can you do?"
 
-Call `get_context`. It returns the signed-in user, the current workspace (name, timezone, default posting times), its plan, quotas, limits and `blocked[]`, a plain-language list of anything blocked right now.
+Call `get_context`. It returns the signed-in user, the current workspace (name, timezone), its plan, quotas, limits and `blocked[]`, a plain-language list of anything blocked right now.
 
-- **Nothing blocked:** call `list_accounts`, then answer with the workspace name, its plan by name only (no price or comparison), its timezone, the connected accounts (platform and username), and what you can do: draft, schedule or publish posts with per-account captions, media and times; check platform limits; show the queue and failed posts with the reason, and retry a failed post; edit, reschedule or unschedule a scheduled post; read analytics and the best times to post; check whether an account still works; make a connect link for someone else to connect their accounts; switch workspaces. End with one example the user can try, using their own accounts.
-- **No accounts connected:** say the workspace has no social accounts yet and that they are connected in the JuzPost dashboard at https://www.juzpost.com/dashboard/accounts. For someone else, such as a client, to connect their own accounts without a JuzPost login, `create_connect_link` makes a link (YouTube, TikTok, X, Pinterest, Instagram, Threads, LinkedIn, Bluesky).
+- **Nothing blocked:** call `list_accounts`, then answer with the workspace name, its plan by name only (no price or comparison), its timezone, the connected accounts (platform and username), and what you can do: draft, schedule or publish posts, at a set time or the next free posting time; show the queue and why a post failed, and retry it; edit, move or unschedule a post; set posting times; read analytics and the best times to post; check whether an account still works; make a connect link for someone else to connect their accounts; switch workspaces. End with one example the user can try, using their own accounts.
+- **No accounts connected:** say the workspace has no social accounts yet and that they are connected in the JuzPost dashboard at https://www.juzpost.com/dashboard/accounts. For someone else, such as a client, to connect their own accounts without a JuzPost login, `create_connect_link` makes a link (YouTube, TikTok, X, Pinterest, Threads, Bluesky).
 - **Something blocked, or a tool refuses with an access message:** pass the message on as it is, with its link, and add nothing about plans or prices. If `list_workspaces` shows another workspace with `access: "full"`, offer to switch to it.
 
 ## Workspaces
 
-- `list_workspaces` lists every workspace the user belongs to, marks the current one, and shows `access`: `full` (the tools work there) or `none`. It works on every workspace.
+- `list_workspaces` lists every workspace the user belongs to, marks the current one, and shows `access`: `full` (the tools work there) or `read_only` (only the reading tools do). It works on every workspace.
 - `switch_workspace` moves the connection to another workspace by id or slug. Confirm the workspace with the user first. It also works on every workspace, so a user can always move off one where the tools are refused.
 
 ## When something is refused

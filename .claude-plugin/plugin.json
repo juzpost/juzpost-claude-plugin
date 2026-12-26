@@ -1,8 +1,8 @@
 {
   "name": "juzpost",
   "displayName": "JuzPost - Social Media Scheduler",
-  "version": "0.6.0",
-  "description": "Free social media scheduler with low-cost paid plans. Schedule and publish posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress from Claude.",
+  "version": "0.7.0",
+  "description": "Free social media scheduler with low-cost paid plans. Schedule and publish posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr and WordPress from Claude.",
   "author": {
     "name": "JuzPost",
     "email": "support@juzpost.com",
@@ -27,6 +27,8 @@
     "linkedin",
     "pinterest",
     "bluesky",
+    "mastodon",
+    "telegram",
     "threads",
     "tumblr",
     "wordpress",
