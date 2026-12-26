@@ -5,7 +5,7 @@
 One upload, every platform, and a clear report of what went out.
 
 - **9 networks from one brief.** Short-form video, images and text posts.
-- **Your agent asks before it publishes.** You see the caption, accounts and time first.
+- **You see what your agent writes.** It shows you any post it wrote or changed before it goes out.
 - **Your own accounts, your own sign-in.** No API keys to paste; revoke access anytime.
 - **Scriptable too.** The same account works from the terminal with `juzpost-cli`.
 
@@ -106,7 +106,7 @@ The plugin also adds two commands:
 
 | Command | What it does |
 |---|---|
-| `/juzpost:post <brief>` | Drafts one post, shows it to you, schedules it after you confirm |
+| `/juzpost:post <brief>` | Schedules one post, showing it to you first if Claude wrote the text or had to work out the account or time |
 | `/juzpost:queue [status]` | Lists scheduled, failed and draft posts and explains failures |
 
 ## Supported networks
@@ -134,8 +134,8 @@ Every plan starts with a 7-day free trial.
 ## How it works
 
 1. **Sign in.** The plugin points Claude at the JuzPost MCP server. JuzPost signs you in with OAuth in your browser; you choose the workspace and the permissions.
-2. **Claude uses JuzPost tools.** It lists your connected accounts, checks caption limits, uploads media, creates a draft and schedules it.
-3. **You confirm.** Claude shows the post, the accounts and the time before scheduling or publishing.
+2. **Claude uses JuzPost tools.** It lists your connected accounts and schedules the post in one call. JuzPost checks the text, media and settings before anything is scheduled.
+3. **You stay in control.** Give the text, the accounts and the time, and Claude schedules the post. If it wrote the text or had to work out the account or time, it shows you the post first.
 4. **JuzPost publishes.** Posts go out on time from JuzPost, and Claude can report the result for every account.
 
 Full tool reference: [api.juzpost.com/docs](https://api.juzpost.com/docs).
@@ -158,7 +158,7 @@ Yes. Every plan starts with a 7-day free trial, with full access from Claude and
 Any plan: Solo, Growth or Pro. Each one lets the agent upload media, create drafts, schedule and publish.
 
 **Does Claude publish without asking?**
-The plugin's skills tell Claude to show you the post, accounts and time and to wait for your confirmation. Claude also asks your permission before running tools that publish or schedule.
+If you give the text, the accounts and the time, Claude takes that as your go-ahead. If it wrote or changed the text, or had to work out the account or the time, the plugin's skills tell it to show you the post and wait for your answer. Depending on your settings, Claude also asks your permission before running tools that publish or schedule.
 
 **What does JuzPost store when I connect Claude?**
 The connection, its permissions and workspace, and the posts you create. JuzPost receives the requests Claude sends to act, not your conversation. Details: [privacy policy](https://www.juzpost.com/privacy-policy).
