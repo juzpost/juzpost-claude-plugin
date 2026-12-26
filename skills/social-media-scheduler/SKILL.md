@@ -1,6 +1,6 @@
 ---
 name: social-media-scheduler
-description: Draft, schedule and publish social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress with JuzPost. Also reviews the queue, explains and retries failed posts, edits, reschedules or unschedules posts, sets posting times, reads analytics and best posting times, checks accounts, and makes connect links for someone else to connect their accounts.
+description: Draft, schedule and publish social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr and WordPress with JuzPost. Also reviews the queue, explains and retries failed posts, edits, reschedules or unschedules posts, sets posting times, reads analytics and best posting times, checks accounts, and makes connect links for someone else to connect their accounts.
 ---
 
 # Scheduling posts with JuzPost
@@ -21,13 +21,12 @@ Usually two calls: `list_accounts`, then one `schedule_post`. `schedule_post` ch
    - `content` (the caption), and `title` where the platform has one (YouTube, Pinterest, and every blog post).
    - The time, one of three per post: `publish_at`, at least 10 minutes ahead, in the user's own local time with its offset, like `2026-11-03T09:00:00+05:30`; `next_free_time: true` for the next free slot; `publish_now: true` only when the user asks for now. If you don't know the user's timezone, ask; never use the workspace's without saying so.
    - For Pinterest, the board: ask which one, from `list_options` (`list_board`, with the account's `id`).
-   - For Bluesky images or video, alt text for each file and whether a content warning is needed (`alt_text` and `labels` in the account's `bluesky` entry).
 3. **Media.** A public link goes straight into `media_urls`. A file becomes a `media_key`, passed in `media_keys`:
    - On claude.ai, Claude Desktop or the mobile app: `upload_file` shows a card where the user picks the files; you cannot read their attachment yourself. The keys reach you with their next message.
    - In Claude Code or a terminal: `create_upload_url`, then PUT the original bytes, unchanged, to `upload_url` with the returned header.
 4. **Schedule.** One `schedule_post` call takes every post: `posts` has one item each, with `type`, `content`, `account_ids`, the time, any media, and its own `idempotency_key` for a new post, so resending the list never makes a second one. Several items with `next_free_time` on the same accounts each get their own time, in list order.
    - Per account: `account_overrides` (text), `media_by_account`, `cover_by_account` and `publish_at_overrides`, keyed by account. `channel_overrides` is one text for every account of a platform.
-   - Platform settings are maps keyed by account too, like `pinterest: { "<account>": { "board_id": "..." } }`; each field's description says if it is required. Ask only for required ones and leave account defaults alone.
+   - Platform settings are maps keyed by account too, like `pinterest: { "<account>": { "board_id": "..." } }`; each field's description says if it is required. Ask only for required ones and leave account defaults alone. Bluesky alt text and content warnings (`alt_text`, `labels`) are optional: set them when the user mentions them, don't ask.
    - A Facebook text post with a link: set `link` in the account's `facebook` entry (ask which one if there are several) and say Facebook will show a preview card.
 5. **If it is refused,** fix everything the refusal lists in one go, asking for anything only the user can give, then send the whole list once more with the same keys. Show the post again before sending if its account, title or text changed. If it is refused again, tell the user what is wrong.
 6. **Report.** Show the table in the result to the user as it is. Otherwise name posts by caption or title and accounts by platform and username, not by id.

@@ -2,7 +2,7 @@
 
 **Install:** [JuzPost in the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac35f5e673c8191837b3d97fe84c761)
 
-Schedule and publish social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress from ChatGPT. Every plan starts with a 7-day free trial, and plans start at $19/month.
+Schedule and publish social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr and WordPress from ChatGPT. Every plan starts with a 7-day free trial, and plans start at $19/month.
 
 In ChatGPT you can see your workspace and connected accounts, check caption and media limits for each platform, upload media from a link, schedule a post at a set time or the next free posting time, publish it now, save and edit drafts, review your queue and see why a post failed. ChatGPT shows you a post it wrote or changed before it goes out, and asks before deleting one.
 

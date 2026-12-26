@@ -7,7 +7,7 @@ description: Connect JuzPost, check which workspace and accounts the connection 
 
 The user's explicit instructions take priority over this skill.
 
-JuzPost is a social media scheduler for YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress.
+JuzPost is a social media scheduler for YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr and WordPress.
 
 ## Connecting
 

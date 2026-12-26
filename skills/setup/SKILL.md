@@ -7,7 +7,7 @@ description: Connect or reconnect JuzPost, answer "what can JuzPost do", pick th
 
 The user's explicit instructions take priority over this skill.
 
-JuzPost schedules and publishes social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress. This plugin connects Claude to the JuzPost MCP server at `https://www.juzpost.com/mcp`.
+JuzPost schedules and publishes social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr and WordPress. This plugin connects Claude to the JuzPost MCP server at `https://www.juzpost.com/mcp`.
 
 ## When JuzPost tools are missing or signed out
 

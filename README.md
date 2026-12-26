@@ -1,6 +1,6 @@
 # JuzPost for AI agents: social media scheduler with MCP and CLI
 
-**JuzPost is a social media scheduler for YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress.** This repository connects it to ChatGPT, Claude Code, Claude Cowork, Cursor, Gemini CLI, Qwen Code, Grok Build, OpenClaw, DeepSeek Harness and any other agent that speaks MCP, so you can draft, schedule and publish posts by asking your agent. Every plan includes full access from Claude plus the [JuzPost CLI](https://github.com/juzpost/juzpost-cli).
+**JuzPost is a social media scheduler for YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr and WordPress.** This repository connects it to ChatGPT, Claude Code, Claude Cowork, Cursor, Gemini CLI, Qwen Code, Grok Build, OpenClaw, DeepSeek Harness and any other agent that speaks MCP, so you can draft, schedule and publish posts by asking your agent. Every plan includes full access from Claude plus the [JuzPost CLI](https://github.com/juzpost/juzpost-cli).
 
 One upload, every platform, and a clear report of what went out.
 
@@ -111,7 +111,7 @@ The plugin also adds two commands:
 
 ## Supported networks
 
-YouTube (including Shorts), Instagram, Facebook Pages, TikTok, X (Twitter), LinkedIn, Pinterest, Bluesky, Threads, Tumblr, WordPress.
+YouTube (including Shorts), Instagram, Facebook Pages, TikTok, X (Twitter), LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr, WordPress.
 
 ## Plans
 
@@ -175,7 +175,7 @@ If you've used Buffer, Hootsuite or Later, the calendar and queue will feel fami
 - [Claude](https://www.juzpost.com/agents/claude): add the connector at claude.ai, Desktop or mobile, then ask
 - [Claude Code](https://www.juzpost.com/agents/claude-code): one install command in the terminal
 - [Claude Cowork](https://www.juzpost.com/agents/claude-cowork): hand over a bigger job, like a week of posts
-- Per-platform limits and setup: [YouTube](https://www.juzpost.com/platforms/youtube) · [TikTok](https://www.juzpost.com/platforms/tiktok) · [Instagram](https://www.juzpost.com/platforms/instagram) · [X](https://www.juzpost.com/platforms/x) · [Facebook](https://www.juzpost.com/platforms/facebook) · [LinkedIn](https://www.juzpost.com/platforms/linkedin) · [Pinterest](https://www.juzpost.com/platforms/pinterest) · [Threads](https://www.juzpost.com/platforms/threads) · [Bluesky](https://www.juzpost.com/platforms/bluesky) · [Tumblr](https://www.juzpost.com/platforms/tumblr) · [WordPress](https://www.juzpost.com/platforms/wordpress)
+- Per-platform limits and setup: [YouTube](https://www.juzpost.com/platforms/youtube) · [TikTok](https://www.juzpost.com/platforms/tiktok) · [Instagram](https://www.juzpost.com/platforms/instagram) · [X](https://www.juzpost.com/platforms/x) · [Facebook](https://www.juzpost.com/platforms/facebook) · [LinkedIn](https://www.juzpost.com/platforms/linkedin) · [Pinterest](https://www.juzpost.com/platforms/pinterest) · [Threads](https://www.juzpost.com/platforms/threads) · [Mastodon](https://www.juzpost.com/platforms/mastodon) · [Telegram](https://www.juzpost.com/platforms/telegram) · [Bluesky](https://www.juzpost.com/platforms/bluesky) · [Tumblr](https://www.juzpost.com/platforms/tumblr) · [WordPress](https://www.juzpost.com/platforms/wordpress)
 - [Free caption counters, font generators and media checkers](https://www.juzpost.com/tools)
 
 ## Links

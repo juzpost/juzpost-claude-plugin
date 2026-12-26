@@ -1,6 +1,6 @@
 ---
 name: social-media-scheduler
-description: Draft, schedule and publish social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress with JuzPost. Also reviews the queue, explains and retries failed posts, edits, reschedules or unschedules posts, sets posting times, reads analytics and best posting times, checks accounts, and makes connect links for someone else to connect their accounts.
+description: Draft, schedule and publish social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr and WordPress with JuzPost. Also reviews the queue, explains and retries failed posts, edits, reschedules or unschedules posts, sets posting times, reads analytics and best posting times, checks accounts, and makes connect links for someone else to connect their accounts.
 ---
 
 # Scheduling posts with JuzPost
