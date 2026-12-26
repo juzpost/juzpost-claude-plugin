@@ -26,7 +26,7 @@ Usually two calls: `list_accounts`, then one `schedule_post`. `schedule_post` ch
    - Per account: `account_overrides` (text), `media_by_account`, `cover_by_account` and `publish_at_overrides`, keyed by account. `channel_overrides` is one text for every account of a platform.
    - Platform settings are maps keyed by account too, like `pinterest: { "<account>": { "board_id": "..." } }`; each field's description says if it is required. Ask only for required ones and leave account defaults alone.
    - A Facebook text post with a link: set `link` in the account's `facebook` entry (ask which one if there are several) and say Facebook will show a preview card.
-5. **If it is refused,** fix everything the refusal lists in one go, asking for anything only the user can give, then send the whole list once more with the same keys. A shortened caption is changed text. If it is refused again, tell the user what is wrong.
+5. **If it is refused,** fix everything the refusal lists in one go, asking for anything only the user can give, then send the whole list once more with the same keys. Show the post again before sending if its account, title or text changed. If it is refused again, tell the user what is wrong.
 6. **Report.** Show the table in the result to the user as it is. Otherwise name posts by caption or title and accounts by platform and username, not by id.
 
 ## Drafts
@@ -47,7 +47,7 @@ Confirm with the user before deleting, unscheduling or retrying a post.
 
 | Tool | When |
 |---|---|
-| `check_posts` | "Would this be accepted?" Takes the same items as `schedule_post`, writes nothing, and does not take links: store the file first |
+| `check_posts` | "Would this be accepted?" Takes the same items as `schedule_post`, writes nothing, and does not check links: store a file first to have it checked |
 | `get_context` | A plan, quota, limit or access question |
 | `set_posting_times` | Set, add or remove the daily times `next_free_time` picks from (`postingTimes` in `list_accounts`). They are in the workspace's timezone, from `get_context`: say which zone you used. Posts already scheduled don't move |
 | `list_options` | Also WordPress post types, TikTok places and music, Threads places and YouTube playlists |
