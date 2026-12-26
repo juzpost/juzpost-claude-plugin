@@ -4,7 +4,7 @@
 
 Schedule and publish social media posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress from ChatGPT. Every plan starts with a 7-day free trial, and plans start at $19/month.
 
-In ChatGPT you can see your workspace and connected accounts, check caption and media limits for each platform, upload media from a link, create and edit drafts, schedule a draft or publish it now, review your queue and see why a post failed. ChatGPT asks for your approval before anything is scheduled, published or deleted.
+In ChatGPT you can see your workspace and connected accounts, check caption and media limits for each platform, upload media from a link, schedule a post at a set time or the next free posting time, publish it now, save and edit drafts, review your queue and see why a post failed. ChatGPT shows you a post it wrote or changed before it goes out, and asks before deleting one.
 
 ## What is in this folder
 
