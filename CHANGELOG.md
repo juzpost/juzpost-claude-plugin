@@ -2,8 +2,6 @@
 
 ## 0.7.0 (2026-12-26)
 
-Release note: publish this version, and ChatGPT plugin 1.3.0, only after the JuzPost server is live with posting times (`next_free_time`, `set_posting_times`) and with one refusal that lists every problem. The skills rely on both.
-
 - A post takes two calls, `list_accounts` and one `schedule_post`. `get_context` is for plan, quota and access questions, and `check_posts` for "would this be accepted?".
 - One confirmation rule: a request that gives the text, the accounts and the time is the go-ahead; a post the agent wrote or changed, or whose account or time it inferred, is shown first. Deleting, unscheduling and retrying are still confirmed.
 - After a refusal the skills fix everything it lists and send the list once more.
